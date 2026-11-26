@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8 HTML5 Canvas Graphical Arts</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px;
+    font-family: Arial, sans-serif;
+    background: #f2f5fa;
+    color: #202638;
+  }
+  h1 { text-align: center; margin: 0 0 8px; }
+  .intro { text-align: center; margin: 0 0 26px; color: #596579; }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    max-width: 1000px;
+    margin: auto;
+  }
+  figure {
+    margin: 0;
+    padding: 14px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px #18243a14;
+    text-align: center;
+  }
+  canvas {
+    display: block;
+    width: 200px;
+    height: 200px;
+    max-width: 100%;
+    margin: 0 auto 10px;
+    border: none;
+    border-radius: 0;
+  }
+  figcaption { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>8 Graphical Arts</h1>
+
+
+<div class="gallery">
+  <figure><canvas id="art1" width="200" height="200"></canvas></figure>
+  <figure><canvas id="art2" width="200" height="200"></canvas></figure>
+  <figure><canvas id="art3" width="200" height="200"></canvas></figure>
+  <figure><canvas id="art4" width="200" height="200"></canvas></figure>
+  <figure><canvas id="art5" width="200" height="200"></canvas></figure>
+  <figure><canvas id="art6" width="200" height="200"></canvas></figure>
+  <figure><canvas id="art7" width="200" height="200"></canvas></figure>
+  <figure><canvas id="art8" width="200" height="200"></canvas></figure>
+</div>
+
+<script>
+// 1. Sunset: gradients, rectangles, circles, and filled shapes.
+{
+  const c = document.getElementById("art1"), x = c.getContext("2d");
+  const sky = x.createLinearGradient(0, 0, 0, 200);
+  sky.addColorStop(0, "#43308a"); sky.addColorStop(1, "#ff9b72");
+  x.fillStyle = sky; x.fillRect(0, 0, 200, 200);
+  x.fillStyle = "#ffd166"; x.beginPath(); x.arc(100, 92, 37, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#51345f"; x.beginPath(); x.moveTo(0, 150); x.lineTo(48, 105); x.lineTo(92, 150); x.lineTo(135, 112); x.lineTo(200, 160); x.lineTo(200, 200); x.lineTo(0, 200); x.fill();
+  x.fillStyle = "#29284f"; x.fillRect(0, 170, 200, 30);
+}
+// 2. Flower: petals made from rotated ellipses, stem, and leaves.
+{
+  const c = document.getElementById("art2"), x = c.getContext("2d");
+  x.fillStyle = "#fff4e8"; x.fillRect(0, 0, 200, 200);
+  x.strokeStyle = "#398653"; x.lineWidth = 7; x.beginPath(); x.moveTo(100, 112); x.lineTo(100, 190); x.stroke();
+  x.fillStyle = "#55a96b";
+  x.beginPath(); x.ellipse(78, 151, 25, 11, -.55, 0, Math.PI*2); x.fill();
+  x.beginPath(); x.ellipse(122, 169, 24, 10, .55, 0, Math.PI*2); x.fill();
+  for (let i=0; i<8; i++) {
+    x.save(); x.translate(100, 82); x.rotate(i*Math.PI/4);
+    x.fillStyle = i%2 ? "#ff8fab" : "#ffb3c6";
+    x.beginPath(); x.ellipse(0, -28, 13, 25, 0, 0, Math.PI*2); x.fill(); x.restore();
+  }
+  x.fillStyle = "#ffcf56"; x.beginPath(); x.arc(100, 82, 18, 0, Math.PI*2); x.fill();
+}
+// 3. Geometric Shapes: stroke, fill, line width, and polygons.
+{
+  const c = document.getElementById("art3"), x = c.getContext("2d");
+  x.fillStyle = "#eaf4ff"; x.fillRect(0, 0, 200, 200);
+  x.fillStyle = "#ef476f"; x.fillRect(18, 18, 62, 62);
+  x.fillStyle = "#06d6a0"; x.beginPath(); x.arc(145, 49, 31, 0, Math.PI*2); x.fill();
+  x.fillStyle = "#118ab2"; x.beginPath(); x.moveTo(100, 105); x.lineTo(178, 105); x.lineTo(140, 180); x.closePath(); x.fill();
+  x.strokeStyle = "#5b3cc4"; x.lineWidth = 7; x.strokeRect(20, 112, 58, 58);
+  x.strokeStyle = "#ff9f1c"; x.lineWidth = 5; x.beginPath(); x.moveTo(88, 25); x.lineTo(110, 88); x.stroke();
+}
+// 4. Night Sky: background gradient, stars, moon, and a small house.
+{
+  const c = document.getElementById("art4"), x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, 0, 200); g.addColorStop(0, "#101b4d"); g.addColorStop(1, "#384b82");
+  x.fillStyle = g; x.fillRect(0, 0, 200, 200);
+  for (let i=0; i<28; i++) {
+    const px = (i*73+19)%190+5, py = (i*41+13)%112+5;
+    x.fillStyle = i%3===0 ? "#ffd166" : "#ffffff";
+    x.beginPath(); x.arc(px, py, i%4===0 ? 2.5 : 1.5, 0, Math.PI*2); x.fill();
+  }
+  x.fillStyle = "#fff0ad"; x.beginPath(); x.arc(150, 47, 25, 0, Math.PI*2); x.fill();
+  x.fillStyle = "#26345f"; x.beginPath(); x.arc(161, 37, 23, 0, Math.PI*2); x.fill();
+  x.fillStyle = "#182342"; x.fillRect(0, 165, 200, 35);
+  x.fillStyle = "#e76f51"; x.fillRect(66, 125, 68, 48);
+  x.fillStyle = "#f4a261"; x.beginPath(); x.moveTo(56, 128); x.lineTo(100, 94); x.lineTo(144, 128); x.closePath(); x.fill();
+  x.fillStyle = "#ffe08a"; x.fillRect(91, 145, 18, 28); x.fillRect(74, 137, 12, 13); x.fillRect(114, 137, 12, 13);
+}
+// 5. Smiley Face: circles, arcs, and line caps.
+{
+  const c = document.getElementById("art5"), x = c.getContext("2d");
+  x.fillStyle = "#e9f8ff"; x.fillRect(0, 0, 200, 200);
+  x.fillStyle = "#ffcf4a"; x.beginPath(); x.arc(100, 100, 76, 0, Math.PI*2); x.fill();
+  x.strokeStyle = "#d99025"; x.lineWidth = 5; x.stroke();
+  x.fillStyle = "#49352b";
+  x.beginPath(); x.arc(74, 82, 7, 0, Math.PI*2); x.arc(126, 82, 7, 0, Math.PI*2); x.fill();
+  x.strokeStyle = "#49352b"; x.lineWidth = 7; x.lineCap = "round";
+  x.beginPath(); x.arc(100, 100, 39, .18*Math.PI, .82*Math.PI); x.stroke();
+  x.fillStyle = "#f28b82"; x.beginPath(); x.ellipse(55, 111, 12, 7, 0, 0, Math.PI*2); x.ellipse(145, 111, 12, 7, 0, 0, Math.PI*2); x.fill();
+}
+// 6. Mountain Scene: layered triangles, sun, and water.
+{
+  const c = document.getElementById("art6"), x = c.getContext("2d");
+  x.fillStyle = "#c9f0ff"; x.fillRect(0, 0, 200, 200);
+  x.fillStyle = "#ffcf70"; x.beginPath(); x.arc(153, 43, 23, 0, Math.PI*2); x.fill();
+  x.fillStyle = "#7896a8"; x.beginPath(); x.moveTo(0, 142); x.lineTo(58, 45); x.lineTo(119, 142); x.fill();
+  x.fillStyle = "#536f83"; x.beginPath(); x.moveTo(67, 142); x.lineTo(135, 31); x.lineTo(205, 142); x.fill();
+  x.fillStyle = "#ffffff"; x.beginPath(); x.moveTo(42, 72); x.lineTo(58, 45); x.lineTo(76, 74); x.lineTo(61, 68); x.lineTo(54, 78); x.fill();
+  x.beginPath(); x.moveTo(116, 62); x.lineTo(135, 31); x.lineTo(156, 65); x.lineTo(137, 56); x.lineTo(128, 68); x.fill();
+  x.fillStyle = "#3c9c91"; x.fillRect(0, 142, 200, 58);
+  x.strokeStyle = "#d7fff5"; x.lineWidth = 3;
+  for (let y=155; y<195; y+=13) { x.beginPath(); x.moveTo(15+(y%3)*8, y); x.lineTo(80+(y%5)*7, y); x.stroke(); }
+}
+// 7. Colorful Waves: bezier curves and layered filled paths.
+{
+  const c = document.getElementById("art7"), x = c.getContext("2d");
+  x.fillStyle = "#fff8ed"; x.fillRect(0, 0, 200, 200);
+  const colors = ["#ff6b6b", "#ffb86b", "#6bcB9b", "#4d96ff"];
+  colors.forEach((color, i) => {
+    const y = 65 + i*31;
+    x.fillStyle = color; x.beginPath(); x.moveTo(0, y);
+    x.bezierCurveTo(48, y-35, 75, y+35, 120, y);
+    x.bezierCurveTo(155, y-25, 175, y+12, 200, y-4);
+    x.lineTo(200, 200); x.lineTo(0, 200); x.closePath(); x.fill();
+  });
+}
+// 8. Robot: rounded shapes, strokes, and simple details.
+{
+  const c = document.getElementById("art8"), x = c.getContext("2d");
+  x.fillStyle = "#eff5ff"; x.fillRect(0, 0, 200, 200);
+  x.strokeStyle = "#53657d"; x.lineWidth = 6; x.lineCap = "round";
+  x.beginPath(); x.moveTo(100, 34); x.lineTo(100, 20); x.stroke();
+  x.fillStyle = "#ff6b6b"; x.beginPath(); x.arc(100, 15, 7, 0, Math.PI*2); x.fill();
+  x.fillStyle = "#7bdff2"; x.strokeStyle = "#286b85"; x.lineWidth = 5;
+  x.beginPath(); x.roundRect(45, 40, 110, 91, 15); x.fill(); x.stroke();
+  x.fillStyle = "#17324d"; x.beginPath(); x.arc(76, 78, 9, 0, Math.PI*2); x.arc(124, 78, 9, 0, Math.PI*2); x.fill();
+  x.strokeStyle = "#17324d"; x.lineWidth = 5; x.beginPath(); x.moveTo(78, 108); x.lineTo(122, 108); x.stroke();
+  x.fillStyle = "#a0c4ff"; x.strokeStyle = "#53657d"; x.lineWidth = 5;
+  x.beginPath(); x.roundRect(65, 139, 70, 42, 9); x.fill(); x.stroke();
+  x.strokeStyle = "#53657d"; x.lineWidth = 6;
+  x.beginPath(); x.moveTo(45, 75); x.lineTo(28, 75); x.lineTo(28, 112); x.moveTo(155, 75); x.lineTo(172, 75); x.lineTo(172, 112); x.moveTo(82, 181); x.lineTo(82, 192); x.moveTo(118, 181); x.lineTo(118, 192); x.stroke();
+}
+</script>
+</body>
+</html>
